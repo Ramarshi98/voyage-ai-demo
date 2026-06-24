@@ -1,0 +1,75 @@
+{
+  "_comment": "Ground-truth labels for eval/scorecard.py. Each query has exactly one relevant_chunk_id. Several also list near_miss_chunk_ids — chunks about the same topic/section type but the wrong company or period, included on purpose as the 'hard negative' a generic, non-contextual embedding is most likely to confuse with the right answer. The scorecard reports hit@k / MRR per provider config across these queries.",
+  "queries": [
+    {
+      "query_id": "Q1",
+      "query": "What was Helios Bancorp's CET1 ratio in Q3 2025 and how did it compare to the prior year?",
+      "relevant_chunk_id": "HBC-10Q-Q3-2025-1",
+      "near_miss_chunk_ids": ["MTF-10Q-Q3-2025-1", "HBC-EARNINGS-Q3-2025-1"],
+      "why_it_s_hard": "The Financial Highlights chunk never repeats 'Helios Bancorp' — it just says 'the Common Equity Tier 1 (CET1) capital ratio stood at 11.6%...'. Meridian Trust's Q3 2025 10-Q has a near-identical sentence shape with different numbers."
+    },
+    {
+      "query_id": "Q2",
+      "query": "Why did Meridian Trust's net interest margin compress in Q3 2025?",
+      "relevant_chunk_id": "MTF-10Q-Q3-2025-1",
+      "near_miss_chunk_ids": ["HBC-10Q-Q3-2025-1"],
+      "why_it_s_hard": "Same section type and topic (NIM) as Helios Bancorp's filing for the same quarter, just the opposite direction (compression vs. expansion)."
+    },
+    {
+      "query_id": "Q3",
+      "query": "What is driving margin expansion at Atlas Industrial Holdings?",
+      "relevant_chunk_id": "AIH-EARNINGS-Q2-2025-1",
+      "near_miss_chunk_ids": [],
+      "why_it_s_hard": "Low ambiguity case, included as a 'should be easy for everyone' control query."
+    },
+    {
+      "query_id": "Q4",
+      "query": "How much stock did Helios Bancorp buy back last quarter, and what's their target CET1 range?",
+      "relevant_chunk_id": "HBC-EARNINGS-Q3-2025-1",
+      "near_miss_chunk_ids": ["HBC-10Q-Q3-2025-1", "MTF-EARNINGS-Q3-2025-1"],
+      "why_it_s_hard": "Both Helios Bancorp documents discuss CET1; only the earnings-call excerpt mentions the buyback and the target range. Meridian's earnings call discusses a paused buyback in the same quarter, which is the opposite answer."
+    },
+    {
+      "query_id": "Q5",
+      "query": "How exposed is Crestwood Energy Partners to commodity prices given its contract structure?",
+      "relevant_chunk_id": "CEP-10Q-Q2-2025-1",
+      "near_miss_chunk_ids": [],
+      "why_it_s_hard": "Requires connecting 'fee-based contracts with minimum volume commitments' to the concept of limited commodity exposure, rather than a literal keyword match."
+    },
+    {
+      "query_id": "Q6",
+      "query": "What is causing the gross margin improvement at Vantage Semiconductor?",
+      "relevant_chunk_id": "VSC-RESEARCH-2025-1",
+      "near_miss_chunk_ids": [],
+      "why_it_s_hard": "Control query — clear single match."
+    },
+    {
+      "query_id": "Q7",
+      "query": "How concentrated is Crestwood Energy's customer base?",
+      "relevant_chunk_id": "CEP-RESEARCH-2025-2",
+      "near_miss_chunk_ids": ["VSC-RESEARCH-2025-2"],
+      "why_it_s_hard": "Vantage Semiconductor's research note also discusses customer concentration risk in the same Risk Factors section style, for a completely different company and industry."
+    },
+    {
+      "query_id": "Q8",
+      "query": "What drove the improvement in Lighthouse Insurance Group's combined ratio?",
+      "relevant_chunk_id": "LIG-10Q-Q3-2025-1",
+      "near_miss_chunk_ids": [],
+      "why_it_s_hard": "Control query — clear single match, tests finance-domain term 'combined ratio'."
+    },
+    {
+      "query_id": "Q9",
+      "query": "What did Meridian Trust's Chief Credit Officer say about multifamily loan quality?",
+      "relevant_chunk_id": "MTF-EARNINGS-Q3-2025-2",
+      "near_miss_chunk_ids": ["HBC-EARNINGS-Q3-2025-2", "MTF-10Q-Q3-2025-2"],
+      "why_it_s_hard": "Helios Bancorp's earnings call has a structurally identical 'Chief Credit Officer Q&A' chunk about office CRE rather than multifamily — same role, same quarter, different topic and company."
+    },
+    {
+      "query_id": "Q10",
+      "query": "What foundry concentration risk does Vantage Semiconductor disclose?",
+      "relevant_chunk_id": "VSC-10Q-Q2-2025-2",
+      "near_miss_chunk_ids": ["VSC-RESEARCH-2025-2"],
+      "why_it_s_hard": "Both Vantage Semiconductor documents have a Risk Factors chunk; only the 10-Q chunk covers foundry/manufacturing concentration rather than customer concentration."
+    }
+  ]
+}

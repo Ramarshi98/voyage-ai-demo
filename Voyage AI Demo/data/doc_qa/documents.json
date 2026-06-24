@@ -1,0 +1,255 @@
+{
+  "_comment": "Fully synthetic financial documents — fictional companies, no real filings. Each document is split into 3 chunks (Overview / Financial Highlights / Risk Factors). The company name is deliberately mentioned ONLY in the Overview chunk, not repeated in the other two — this is intentional: it's what lets the demo show off contextualized chunk embeddings (voyage-context-4), which fold whole-document context into every chunk's vector even when that chunk's own text doesn't repeat the company name. A non-contextual embedding of 'Net interest margin expanded to 3.42%...' has no way to know which bank it's about; a contextualized one does. Add new documents by following the same 3-chunk pattern and they'll automatically be picked up by ingest/ingest_doc_qa.py.",
+  "documents": [
+    {
+      "doc_id": "HBC-10Q-Q3-2025",
+      "company": "Helios Bancorp",
+      "ticker": "HBC",
+      "doc_type": "10-Q Excerpt",
+      "period": "Q3 2025",
+      "title": "Helios Bancorp — Form 10-Q Excerpt, Q3 2025",
+      "chunks": [
+        {
+          "chunk_id": "HBC-10Q-Q3-2025-0",
+          "section": "Overview",
+          "text": "Helios Bancorp (NASDAQ: HBC) is a $34 billion-asset regional bank holding company headquartered in the Mid-Atlantic, operating approximately 210 branches across four states. This excerpt summarizes results for the quarter ended September 30, 2025, as reported in the Company's Form 10-Q."
+        },
+        {
+          "chunk_id": "HBC-10Q-Q3-2025-1",
+          "section": "Financial Highlights",
+          "text": "Net interest margin (NIM) expanded to 3.42% for the quarter, up 21 basis points year-over-year, driven by asset repricing that outpaced the rise in deposit costs. The Common Equity Tier 1 (CET1) capital ratio stood at 11.6%, compared with 11.1% in the prior-year quarter. Average total deposits grew 4.3% year-over-year, while the cumulative deposit beta since the start of the rate cycle reached 47%."
+        },
+        {
+          "chunk_id": "HBC-10Q-Q3-2025-2",
+          "section": "Risk Factors",
+          "text": "Nonperforming assets represented 0.58% of total assets, up modestly from 0.51% a year earlier, concentrated in office-related commercial real estate. Loans 30-89 days past due (DPD) increased to 0.41% of total loans. The allowance for credit losses (ACL) coverage ratio was 1.24% of total loans, and management increased qualitative reserve overlays related to office CRE refinancing risk."
+        }
+      ]
+    },
+    {
+      "doc_id": "MTF-10Q-Q3-2025",
+      "company": "Meridian Trust Financial",
+      "ticker": "MTF",
+      "doc_type": "10-Q Excerpt",
+      "period": "Q3 2025",
+      "title": "Meridian Trust Financial — Form 10-Q Excerpt, Q3 2025",
+      "chunks": [
+        {
+          "chunk_id": "MTF-10Q-Q3-2025-0",
+          "section": "Overview",
+          "text": "Meridian Trust Financial (NYSE: MTF) is a $29 billion-asset regional bank holding company headquartered in the Southeast, operating approximately 175 branches across three states. This excerpt summarizes results for the quarter ended September 30, 2025, as reported in the Company's Form 10-Q."
+        },
+        {
+          "chunk_id": "MTF-10Q-Q3-2025-1",
+          "section": "Financial Highlights",
+          "text": "Net interest margin (NIM) compressed to 3.05% for the quarter, down 14 basis points year-over-year, as deposit costs rose faster than asset yields repriced. The Common Equity Tier 1 (CET1) capital ratio stood at 10.2%, compared with 10.6% in the prior-year quarter. Average total deposits declined 1.8% year-over-year, while the cumulative deposit beta since the start of the rate cycle reached 58%."
+        },
+        {
+          "chunk_id": "MTF-10Q-Q3-2025-2",
+          "section": "Risk Factors",
+          "text": "Nonperforming assets represented 0.72% of total assets, up from 0.49% a year earlier, concentrated in multifamily and office commercial real estate. Loans 30-89 days past due (DPD) increased to 0.55% of total loans. The allowance for credit losses (ACL) coverage ratio was 1.31% of total loans, with management citing elevated watch-list migration in the multifamily portfolio."
+        }
+      ]
+    },
+    {
+      "doc_id": "HBC-EARNINGS-Q3-2025",
+      "company": "Helios Bancorp",
+      "ticker": "HBC",
+      "doc_type": "Earnings Call Transcript Excerpt",
+      "period": "Q3 2025",
+      "title": "Helios Bancorp — Q3 2025 Earnings Call Excerpt",
+      "chunks": [
+        {
+          "chunk_id": "HBC-EARNINGS-Q3-2025-0",
+          "section": "Overview",
+          "text": "The following is an excerpt from Helios Bancorp's (NASDAQ: HBC) third quarter 2025 earnings call, in which the Chief Financial Officer discussed margin trends, deposit pricing strategy, and capital deployment plans."
+        },
+        {
+          "chunk_id": "HBC-EARNINGS-Q3-2025-1",
+          "section": "Financial Highlights",
+          "text": "On margin, the CFO noted that fixed-rate asset repricing added roughly 9 basis points of NIM benefit in the quarter and that the team expects two to three more basis points of tailwind in Q4 as the securities book continues to reprice higher. The CFO also said the bank repurchased $40 million of common stock during the quarter and reiterated a target CET1 ratio of 11.0%-11.5%, calling the current 11.6% level 'comfortably within our operating range.'"
+        },
+        {
+          "chunk_id": "HBC-EARNINGS-Q3-2025-2",
+          "section": "Risk Factors",
+          "text": "Asked about office CRE, the Chief Credit Officer said criticized office loans were roughly 18% of the office book, unchanged from the prior quarter, and that the bank had taken no charge-offs on office credits in 2025 to date, though two relationships totaling $22 million were moved to nonaccrual pending updated appraisals."
+        }
+      ]
+    },
+    {
+      "doc_id": "MTF-EARNINGS-Q3-2025",
+      "company": "Meridian Trust Financial",
+      "ticker": "MTF",
+      "doc_type": "Earnings Call Transcript Excerpt",
+      "period": "Q3 2025",
+      "title": "Meridian Trust Financial — Q3 2025 Earnings Call Excerpt",
+      "chunks": [
+        {
+          "chunk_id": "MTF-EARNINGS-Q3-2025-0",
+          "section": "Overview",
+          "text": "The following is an excerpt from Meridian Trust Financial's (NYSE: MTF) third quarter 2025 earnings call, in which the Chief Financial Officer discussed margin pressure, deposit pricing, and the credit outlook."
+        },
+        {
+          "chunk_id": "MTF-EARNINGS-Q3-2025-1",
+          "section": "Financial Highlights",
+          "text": "The CFO said deposit competition remained intense in the Company's Southeast markets, with the cumulative deposit beta reaching 58% and management not yet seeing meaningful relief. The CFO guided to roughly flat NIM in the fourth quarter and said the Company paused share repurchases for the remainder of 2025 to preserve capital, with the CET1 ratio at 10.2%."
+        },
+        {
+          "chunk_id": "MTF-EARNINGS-Q3-2025-2",
+          "section": "Risk Factors",
+          "text": "Asked about multifamily exposure, the Chief Credit Officer said criticized multifamily loans increased to 22% of the multifamily book from 15% in the prior quarter, citing higher refinancing rates on maturing loans, and that the Company had taken $6 million of charge-offs on multifamily credits year-to-date."
+        }
+      ]
+    },
+    {
+      "doc_id": "CEP-10Q-Q2-2025",
+      "company": "Crestwood Energy Partners",
+      "ticker": "CEP",
+      "doc_type": "10-Q Excerpt",
+      "period": "Q2 2025",
+      "title": "Crestwood Energy Partners — Form 10-Q Excerpt, Q2 2025",
+      "chunks": [
+        {
+          "chunk_id": "CEP-10Q-Q2-2025-0",
+          "section": "Overview",
+          "text": "Crestwood Energy Partners (NYSE: CEP) is a midstream energy company operating natural gas gathering, processing, and transportation assets primarily in the Permian and Williston basins. This excerpt summarizes results for the quarter ended June 30, 2025."
+        },
+        {
+          "chunk_id": "CEP-10Q-Q2-2025-1",
+          "section": "Financial Highlights",
+          "text": "Adjusted EBITDA was $312 million for the quarter, up 8% year-over-year, driven by higher gathering volumes and contributions from a recently completed processing plant expansion. Approximately 86% of gross margin was generated under fee-based contracts with minimum volume commitments, limiting direct commodity price exposure. The distributable cash flow coverage ratio was 1.6x."
+        },
+        {
+          "chunk_id": "CEP-10Q-Q2-2025-2",
+          "section": "Risk Factors",
+          "text": "Average daily gathering volumes were 2.1 billion cubic feet per day (Bcf/d), down 3% sequentially due to producer-driven completion delays in one operating area. Management noted that roughly $410 million of minimum volume commitment shortfall payments are contracted through 2027, partially mitigating near-term volume risk."
+        }
+      ]
+    },
+    {
+      "doc_id": "CEP-RESEARCH-2025",
+      "company": "Crestwood Energy Partners",
+      "ticker": "CEP",
+      "doc_type": "Equity Research Note",
+      "period": "Q2 2025",
+      "title": "Equity Research Note — Crestwood Energy Partners",
+      "chunks": [
+        {
+          "chunk_id": "CEP-RESEARCH-2025-0",
+          "section": "Overview",
+          "text": "This research note covers Crestwood Energy Partners (NYSE: CEP) following the Company's most recent quarterly results, with a focus on distribution sustainability and balance sheet capacity."
+        },
+        {
+          "chunk_id": "CEP-RESEARCH-2025-1",
+          "section": "Financial Highlights",
+          "text": "The distribution coverage ratio of 1.6x supports the analyst's view that the current distribution is sustainable even under a moderate volume downside scenario. Leverage, measured as net debt to adjusted EBITDA, was 3.4x, within management's stated target range of 3.0x-3.5x."
+        },
+        {
+          "chunk_id": "CEP-RESEARCH-2025-2",
+          "section": "Risk Factors",
+          "text": "The note highlights basin concentration risk, with roughly 70% of gathering volumes sourced from a single producer customer in the Permian. A renewal of that customer's dedication agreement is not due until 2029, which the analyst views as a near-term mitigant."
+        }
+      ]
+    },
+    {
+      "doc_id": "VSC-RESEARCH-2025",
+      "company": "Vantage Semiconductor Corp",
+      "ticker": "VSC",
+      "doc_type": "Equity Research Note",
+      "period": "Q2 2025",
+      "title": "Equity Research Note — Vantage Semiconductor Corp",
+      "chunks": [
+        {
+          "chunk_id": "VSC-RESEARCH-2025-0",
+          "section": "Overview",
+          "text": "This research note covers Vantage Semiconductor Corp (NASDAQ: VSC), a fabless designer of data-center accelerator and networking chips, following the Company's most recent quarterly results and updated guidance."
+        },
+        {
+          "chunk_id": "VSC-RESEARCH-2025-1",
+          "section": "Financial Highlights",
+          "text": "Non-GAAP gross margin was 61.4%, up 230 basis points sequentially as the mix shifted toward higher-margin AI accelerator products. Data-center segment revenue grew 34% year-over-year, while the legacy networking segment declined 6%. Management guided next-quarter revenue to $1.85-$1.95 billion, above prior consensus of $1.78 billion."
+        },
+        {
+          "chunk_id": "VSC-RESEARCH-2025-2",
+          "section": "Risk Factors",
+          "text": "Channel inventory at distributors remains approximately 1.5 weeks above the historical average, and management acknowledged a continuing inventory correction in the industrial end market. The note flags customer concentration risk, with the top two data-center customers representing an estimated 41% of total revenue."
+        }
+      ]
+    },
+    {
+      "doc_id": "VSC-10Q-Q2-2025",
+      "company": "Vantage Semiconductor Corp",
+      "ticker": "VSC",
+      "doc_type": "10-Q Excerpt",
+      "period": "Q2 2025",
+      "title": "Vantage Semiconductor Corp — Form 10-Q Excerpt, Q2 2025",
+      "chunks": [
+        {
+          "chunk_id": "VSC-10Q-Q2-2025-0",
+          "section": "Overview",
+          "text": "Vantage Semiconductor Corp (NASDAQ: VSC) is a fabless designer of data-center accelerator and networking chips. This excerpt summarizes results for the quarter ended June 30, 2025, as reported in the Company's Form 10-Q."
+        },
+        {
+          "chunk_id": "VSC-10Q-Q2-2025-1",
+          "section": "Financial Highlights",
+          "text": "Capital expenditures were $210 million for the quarter, primarily related to prepayments to foundry partners to secure advanced-node capacity. Foundry utilization commitments extend through 2028 under take-or-pay arrangements totaling approximately $3.2 billion in remaining purchase obligations."
+        },
+        {
+          "chunk_id": "VSC-10Q-Q2-2025-2",
+          "section": "Risk Factors",
+          "text": "The Company disclosed that a single foundry partner manufactures substantially all of its leading-edge wafers, and that any disruption at that partner's facilities could materially affect the Company's ability to deliver products. Export control regulations affecting certain accelerator products sold into specific overseas markets remained a disclosed risk factor."
+        }
+      ]
+    },
+    {
+      "doc_id": "LIG-10Q-Q3-2025",
+      "company": "Lighthouse Insurance Group",
+      "ticker": "LIG",
+      "doc_type": "10-Q Excerpt",
+      "period": "Q3 2025",
+      "title": "Lighthouse Insurance Group — Form 10-Q Excerpt, Q3 2025",
+      "chunks": [
+        {
+          "chunk_id": "LIG-10Q-Q3-2025-0",
+          "section": "Overview",
+          "text": "Lighthouse Insurance Group (NYSE: LIG) is a property and casualty insurer focused on personal and small commercial lines in coastal and Gulf Coast states. This excerpt summarizes results for the quarter ended September 30, 2025."
+        },
+        {
+          "chunk_id": "LIG-10Q-Q3-2025-1",
+          "section": "Financial Highlights",
+          "text": "The combined ratio was 94.2% for the quarter, an improvement of 410 basis points year-over-year, reflecting rate increases earned through the book and lower catastrophe losses. Net favorable prior-year reserve development was $18 million, compared with $4 million of unfavorable development in the prior-year quarter."
+        },
+        {
+          "chunk_id": "LIG-10Q-Q3-2025-2",
+          "section": "Risk Factors",
+          "text": "Catastrophe losses, net of reinsurance, were $46 million for the quarter, primarily related to a named tropical storm in August. Gross written premium growth slowed to 6.1% year-over-year as the Company continued to reduce exposure concentration in select coastal ZIP codes."
+        }
+      ]
+    },
+    {
+      "doc_id": "AIH-EARNINGS-Q2-2025",
+      "company": "Atlas Industrial Holdings",
+      "ticker": "AIH",
+      "doc_type": "Earnings Call Transcript Excerpt",
+      "period": "Q2 2025",
+      "title": "Atlas Industrial Holdings — Q2 2025 Earnings Call Excerpt",
+      "chunks": [
+        {
+          "chunk_id": "AIH-EARNINGS-Q2-2025-0",
+          "section": "Overview",
+          "text": "The following is an excerpt from Atlas Industrial Holdings' (NYSE: AIH) second quarter 2025 earnings call, in which management discussed order trends, backlog, and margin performance across its industrial equipment segments."
+        },
+        {
+          "chunk_id": "AIH-EARNINGS-Q2-2025-1",
+          "section": "Financial Highlights",
+          "text": "Adjusted operating margin expanded to 16.8%, up 140 basis points year-over-year, attributed to pricing actions taken in late 2024 and moderating input costs. Backlog ended the quarter at $4.1 billion, up 11% year-over-year, with a book-to-bill ratio of 1.08x."
+        },
+        {
+          "chunk_id": "AIH-EARNINGS-Q2-2025-2",
+          "section": "Risk Factors",
+          "text": "Management flagged softening order intake in the Company's shorter-cycle distribution-equipment segment, where orders declined 7% sequentially, and said it was monitoring channel destocking. Tariff-related input cost headwinds were estimated at $15-$20 million for the second half of 2025, partially offset by pricing."
+        }
+      ]
+    }
+  ]
+}

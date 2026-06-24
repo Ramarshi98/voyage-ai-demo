@@ -1,0 +1,75 @@
+{
+  "_comment": "Ground-truth labels for eval/scorecard.py. Each query is phrased the way an investigator would describe a NEW case in their own words (deliberately not reusing the exact phrasing in cases.json), to test semantic similarity rather than keyword overlap. relevant_case_ids are same-typology cases that should be retrieved; near_miss_case_ids are different-typology cases included because they share surface vocabulary (e.g. 'wire', 'urgent', 'new account') that a keyword or generic-embedding search is prone to over-weight.",
+  "queries": [
+    {
+      "query_id": "FQ1",
+      "query": "A customer in their late 70s started wiring a few thousand dollars a week to someone they say they met on a dating app a few months ago, and gets defensive whenever we ask about it.",
+      "relevant_case_ids": ["ELDER-01", "ELDER-03"],
+      "near_miss_case_ids": ["BEC-01"],
+      "why_it_s_hard": "Shares 'wire' and 'urgent/defensive' framing with the BEC case but is a completely different typology (elder exploitation vs. corporate wire fraud)."
+    },
+    {
+      "query_id": "FQ2",
+      "query": "AP just paid an $80k wire because someone emailing from what looked like the CEO's address said it was urgent and confidential — turns out the domain was slightly off.",
+      "relevant_case_ids": ["BEC-01"],
+      "near_miss_case_ids": ["ELDER-01"],
+      "why_it_s_hard": "Both involve 'urgent wire transfers', but one is a spoofed-domain BEC scheme and the other is elder exploitation via a romance angle."
+    },
+    {
+      "query_id": "FQ3",
+      "query": "We're seeing a string of small cash deposits across different branches and ATMs, each one just under $10k, adding up to a lot more than that over a couple weeks.",
+      "relevant_case_ids": ["STRUCT-01", "STRUCT-02", "STRUCT-03"],
+      "near_miss_case_ids": ["CNP-03"],
+      "why_it_s_hard": "CNP-03 also describes many small-dollar transactions in a short window, but it's card testing fraud, not cash structuring."
+    },
+    {
+      "query_id": "FQ4",
+      "query": "Customer's phone got SIM swapped right before someone logged into their online banking from a new device and tried to move money out.",
+      "relevant_case_ids": ["ATO-01", "ATO-02", "ATO-03"],
+      "near_miss_case_ids": ["BEC-03"],
+      "why_it_s_hard": "BEC-03 also involves an unauthorized account-detail change, but it's a payroll-diversion social-engineering scheme rather than a device/credential takeover."
+    },
+    {
+      "query_id": "FQ5",
+      "query": "New account, thin credit file, and within weeks the customer maxed out a credit line that had just been increased right after opening.",
+      "relevant_case_ids": ["SYNID-01", "SYNID-02", "SYNID-03"],
+      "near_miss_case_ids": ["MULE-01"],
+      "why_it_s_hard": "MULE-01 is also a recently-opened account with abnormal activity, but the pattern is pass-through transfers from third parties, not a fabricated identity maxing out credit."
+    },
+    {
+      "query_id": "FQ6",
+      "query": "Money keeps flowing into this account from random people who don't seem connected to the customer, and it gets moved out again within hours to the same outside account every time.",
+      "relevant_case_ids": ["MULE-01", "MULE-02", "MULE-03"],
+      "near_miss_case_ids": ["STRUCT-03"],
+      "why_it_s_hard": "STRUCT-03 also involves unrelated third parties moving money into one account, but it's same-day sub-threshold cash deposits (structuring), not P2P pass-through (muling)."
+    },
+    {
+      "query_id": "FQ7",
+      "query": "A merchant saw dozens of card-not-present transactions in a short window, all from cards in the same numeric range, right before a wave of bigger fraudulent purchases.",
+      "relevant_case_ids": ["CNP-01", "CNP-02", "CNP-03"],
+      "near_miss_case_ids": ["STRUCT-01"],
+      "why_it_s_hard": "Both involve a burst of many small transactions, but one is card-testing fraud and the other is cash structuring — different channel, different intent."
+    },
+    {
+      "query_id": "FQ8",
+      "query": "The invoice for this shipment is priced way above what the goods should cost on the open market, and the importer has no trade history.",
+      "relevant_case_ids": ["TBML-01"],
+      "near_miss_case_ids": ["SYNID-01"],
+      "why_it_s_hard": "Both narratives lean on 'no prior history', but one is an overvalued trade shipment and the other is a synthetic credit identity."
+    },
+    {
+      "query_id": "FQ9",
+      "query": "Shipping docs for this cargo were used to get financing from two different banks against the same goods, and we can't even verify the goods exist.",
+      "relevant_case_ids": ["TBML-03"],
+      "near_miss_case_ids": ["SYNID-03"],
+      "why_it_s_hard": "Both involve unverifiable/fabricated documentation, but one is double-pledged trade financing and the other is a synthetic-identity bust-out."
+    },
+    {
+      "query_id": "FQ10",
+      "query": "An elderly client started letting a new in-home caregiver handle their banking, and now there are large cash withdrawals that don't match how this client has ever banked before.",
+      "relevant_case_ids": ["ELDER-02"],
+      "near_miss_case_ids": ["MULE-02"],
+      "why_it_s_hard": "Both involve a third party directing money movement on someone else's behalf, but one is caregiver-directed elder exploitation and the other is mule-network pass-through."
+    }
+  ]
+}
